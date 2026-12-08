@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.blend1
+_previews/
+*.log
+*_report.json
+.DS_Store
+Thumbs.db
+*.egg-info/
