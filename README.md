@@ -32,14 +32,66 @@ python scripts/hex_map_cli.py doctor --output doctor_report.json
 
 ## Install as an AI Agent Skill
 
-Copy or clone this folder into your agent's skills directory:
+Pick any of the three methods below to add `hex-map-create` to your AI coding agent.
 
-- **Antigravity (global):** `~/.gemini/config/skills/hex-map-create`
-- **Claude Code (global):** `~/.claude/skills/hex-map-create`
-- **Codex (global):** `~/.agents/skills/hex-map-create`
-- **Workspace-local:** `.agents/skills/hex-map-create` (or `.claude/skills/hex-map-create`)
+### Option 1: Ask your AI agent to install it
 
-Then just give your agent a `.gpx` file and ask it to build a hex map!
+Open a chat in Google Antigravity, Claude Code, Codex, or Gemini CLI and ask:
+
+> Install the skill from `https://github.com/scottwdavis/HexMapCreate` into my global skills folder as `hex-map-create`, then run its `doctor` check to verify my Blender and Blosm setup.
+
+### Option 2: Install with `git clone`
+
+Clone directly into your agent's global skills folder (available in every workspace):
+
+**Windows (PowerShell):**
+
+```powershell
+# Google Antigravity
+git clone https://github.com/scottwdavis/HexMapCreate.git "$HOME\.gemini\config\skills\hex-map-create"
+
+# Claude Code
+git clone https://github.com/scottwdavis/HexMapCreate.git "$HOME\.claude\skills\hex-map-create"
+
+# Codex
+git clone https://github.com/scottwdavis/HexMapCreate.git "$HOME\.agents\skills\hex-map-create"
+
+# Gemini CLI
+git clone https://github.com/scottwdavis/HexMapCreate.git "$HOME\.gemini\skills\hex-map-create"
+```
+
+**macOS / Linux:**
+
+```bash
+# Google Antigravity
+git clone https://github.com/scottwdavis/HexMapCreate.git ~/.gemini/config/skills/hex-map-create
+
+# Claude Code
+git clone https://github.com/scottwdavis/HexMapCreate.git ~/.claude/skills/hex-map-create
+
+# Codex
+git clone https://github.com/scottwdavis/HexMapCreate.git ~/.agents/skills/hex-map-create
+
+# Gemini CLI
+git clone https://github.com/scottwdavis/HexMapCreate.git ~/.gemini/skills/hex-map-create
+```
+
+*(To install for a single project workspace instead of globally, clone into `<project>/.agents/skills/hex-map-create` or `<project>/.claude/skills/hex-map-create`.)*
+
+### Option 3: Download ZIP (no `git` required)
+
+1. On [github.com/scottwdavis/HexMapCreate](https://github.com/scottwdavis/HexMapCreate), click **Code -> Download ZIP**.
+2. Extract the archive and rename the extracted `HexMapCreate-main` folder to **`hex-map-create`**.
+3. Move `hex-map-create` into your agent's skills directory (for Antigravity on Windows: `%USERPROFILE%\.gemini\config\skills\hex-map-create`; on macOS/Linux: `~/.gemini/config/skills/hex-map-create`).
+4. Make sure `SKILL.md`, `assets/`, and `scripts/` sit directly inside `hex-map-create/` (not nested inside an extra `HexMapCreate-main/` folder).
+
+### Using the skill in your AI agent
+
+1. **Start a new conversation** so your agent discovers `hex-map-create`.
+2. **First time on a computer:** Ask *"Check that my machine is set up for `hex-map-create`"* — the agent runs `doctor` and tells you if Blender or the Blosm add-on still needs to be installed or enabled.
+3. **Create a map:** Attach or point to your `.gpx` file and say:
+   > Use `hex-map-create` on `path/to/MyHike.gpx` and save the results to `path/to/MyHike`.
+4. **Adjust framing or trail width:** Ask for changes like *"zoom out a bit"*, *"increase base height to 7 mm"*, or *"make the trail 1.5 mm thick"* — the agent uses `reframe` on the saved `*_raw_blosm.blend` checkpoint in ~15 seconds without re-downloading terrain or map data.
 
 ## CLI Usage
 
