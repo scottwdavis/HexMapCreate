@@ -243,8 +243,9 @@ def main() -> None:
             bpy.context.view_layer.update()
 
             bb = world_verts_bbox(obj)
-            if bb is None:
-                if allow_empty:
+            has_faces = len(obj.data.polygons) > 0
+            if bb is None or not has_faces:
+                if bb is None and allow_empty:
                     bpy.data.meshes.remove(pre_mesh)
                     return False, solver
             else:
